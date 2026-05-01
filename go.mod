@@ -1,13 +1,11 @@
-module github.com/exploser/sam
+module github.com/deadprogram/sam
 
 go 1.25.0
 
 require (
 	github.com/alexflint/go-arg v0.0.0-20180516182405-f7c0423bd11e
 	github.com/faiface/beep v0.0.0-20180613152729-fe13953ab844
-	github.com/tinygo-org/pio v0.2.0
 	github.com/youpy/go-wav v0.0.0-20160223082350-b63a9887d320
-	tinygo.org/x/drivers v0.33.0
 )
 
 require (

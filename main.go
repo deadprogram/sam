@@ -11,10 +11,10 @@ import (
 	"time"
 
 	arg "github.com/alexflint/go-arg"
-	"github.com/exploser/sam/config"
-	"github.com/exploser/sam/reciter"
-	"github.com/exploser/sam/render"
-	"github.com/exploser/sam/sammain"
+	"github.com/deadprogram/sam/config"
+	"github.com/deadprogram/sam/reciter"
+	"github.com/deadprogram/sam/render"
+	"github.com/deadprogram/sam/sammain"
 
 	"github.com/faiface/beep"
 	"github.com/faiface/beep/speaker"

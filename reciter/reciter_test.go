@@ -3,7 +3,7 @@ package reciter
 import (
 	"testing"
 
-	"github.com/exploser/sam/config"
+	"github.com/deadprogram/sam/config"
 )
 
 func makeInput(s string) []byte {

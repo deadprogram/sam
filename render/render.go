@@ -3,7 +3,7 @@ package render
 import (
 	"fmt"
 
-	"github.com/exploser/sam/config"
+	"github.com/deadprogram/sam/config"
 )
 
 type Render struct {

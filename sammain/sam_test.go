@@ -3,8 +3,8 @@ package sammain
 import (
 	"testing"
 
-	"github.com/exploser/sam/config"
-	"github.com/exploser/sam/render"
+	"github.com/deadprogram/sam/config"
+	"github.com/deadprogram/sam/render"
 )
 
 func defaultSam() *Sam {

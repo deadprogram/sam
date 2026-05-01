@@ -3,8 +3,8 @@ package sammain
 import (
 	"fmt"
 
-	"github.com/exploser/sam/config"
-	"github.com/exploser/sam/render"
+	"github.com/deadprogram/sam/config"
+	"github.com/deadprogram/sam/render"
 )
 
 type Sam struct {
@@ -287,7 +287,7 @@ func PrintPhonemes(phonemeindex []byte, phonemeLength []byte, stress []byte) {
 // input[] holds the string of phonemes, each two bytes wide
 // SignInputTable1[] holds the first character of each phoneme
 // SignInputTable2[] holds te second character of each phoneme
-//s.phonemeindex[] holds the indexes of the phonemes after parsing input[]
+// s.phonemeindex[] holds the indexes of the phonemes after parsing input[]
 //
 // The parser scans through the input[], finding the names of the phonemes
 // by searching SignInputTable1[] and SignInputTable2[]. On a match, it
@@ -342,7 +342,7 @@ func (s *Sam) Parser1() bool {
 	return true
 }
 
-//change phonemelength depedendent on stress
+// change phonemelength depedendent on stress
 func (s *Sam) SetPhonemeLength() {
 	position := 0
 	for s.phonemeindex[position] != 255 {
@@ -630,14 +630,13 @@ func (s *Sam) Parser2() {
 
 // Applies various rules that adjust the lengths of phonemes
 //
-//         Lengthen <FRICATIVE> or <VOICED> between <VOWEL> and <PUNCTUATION> by 1.5
-//         <VOWEL> <RX | LX> <CONSONANT> - decrease <VOWEL> length by 1
-//         <VOWEL> <UNVOICED PLOSIVE> - decrease vowel by 1/8th
-//         <VOWEL> <UNVOICED CONSONANT> - increase vowel by 1/2 + 1
-//         <NASAL> <STOP CONSONANT> - set nasal = 5, consonant = 6
-//         <VOICED STOP CONSONANT> {optional silence} <STOP CONSONANT> - shorten both to 1/2 + 1
-//         <LIQUID CONSONANT> <DIPTHONG> - decrease by 2
-//
+//	Lengthen <FRICATIVE> or <VOICED> between <VOWEL> and <PUNCTUATION> by 1.5
+//	<VOWEL> <RX | LX> <CONSONANT> - decrease <VOWEL> length by 1
+//	<VOWEL> <UNVOICED PLOSIVE> - decrease vowel by 1/8th
+//	<VOWEL> <UNVOICED CONSONANT> - increase vowel by 1/2 + 1
+//	<NASAL> <STOP CONSONANT> - set nasal = 5, consonant = 6
+//	<VOICED STOP CONSONANT> {optional silence} <STOP CONSONANT> - shorten both to 1/2 + 1
+//	<LIQUID CONSONANT> <DIPTHONG> - decrease by 2
 func (s *Sam) AdjustLengths() {
 	// LENGTHEN VOWELS PRECEDING PUNCTUATION
 	//

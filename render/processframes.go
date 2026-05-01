@@ -1,7 +1,7 @@
 package render
 
 import (
-	"github.com/exploser/sam/config"
+	"github.com/deadprogram/sam/config"
 )
 
 func (r *Render) CombineGlottalAndFormants(phase1, phase2, phase3, Y byte) {
@@ -40,7 +40,6 @@ func (r *Render) CombineGlottalAndFormants(phase1, phase2, phase3, Y byte) {
 // SAM generates these formants directly with sin and rectangular waves.
 // To simulate them being driven by the glottal pulse, the waveforms are
 // reset at the beginning of each glottal pulse.
-//
 func (r *Render) ProcessFrames(count byte, cfg *config.Config) {
 
 	var speedcounter byte = 72
