@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"fmt"
 	"io/ioutil"
@@ -28,6 +29,8 @@ func main() {
 		Input        []string `arg:"positional"`
 		Phonetic     bool     `arg:"-P" help:"enters phonetic mode (use -g to show phonetic guide)"`
 		PhoneticHelp bool     `arg:"-g" help:"show phonetic guide"`
+		Piped        bool     `arg:"-p" help:"piped"`
+		Strip        string   `arg:"-s" help:"characters to strip from what to say"`
 	}
 
 	args.Config = *config.DefaultConfig()
@@ -36,6 +39,28 @@ func main() {
 	if args.PhoneticHelp {
 		printPhoneticGuide()
 		return
+	}
+
+	if args.Piped {
+		scanner := bufio.NewScanner(os.Stdin)
+		for scanner.Scan() {
+			say := scanner.Text()
+			if args.Strip != "" {
+				strips := strings.Split(args.Strip, ",")
+				for _, s := range strips {
+					say = strings.ReplaceAll(say, s, "")
+				}
+			}
+
+			r := generateSpeech(say, &args.Config, args.Phonetic)
+			outputSpeech(r, args.Wav)
+		}
+
+		if err := scanner.Err(); err != nil {
+			os.Exit(7)
+		}
+
+		os.Exit(0)
 	}
 
 	if len(args.Input) == 0 {

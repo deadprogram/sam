@@ -37,12 +37,12 @@ func (r *Render) GetBufferLength() int {
 //extern byte A, X, Y;
 //extern byte mem44;
 
-//return = hibyte(mem39212*mem39213) <<  1
+// return = hibyte(mem39212*mem39213) <<  1
 func trans(a, b byte) byte {
 	return byte(((int(a) * int(b)) >> 8) << 1)
 }
 
-//timetable for more accurate c64 simulation
+// timetable for more accurate c64 simulation
 var timetable = [5][5]int{
 	{162, 167, 167, 127, 128},
 	{226, 60, 60, 0, 0},
@@ -197,7 +197,6 @@ func (r *Render) RenderSample(mem66 *byte, consonantFlag, mem49 byte) {
 // So a phoneme with a length of 7 = 7 frames = 70 milliseconds duration.
 //
 // The parameters are copied from the phoneme to the frame verbatim.
-//
 func (r *Render) CreateFrames(cfg *config.Config) {
 	var phase1, X byte
 
@@ -241,7 +240,6 @@ func (r *Render) CreateFrames(cfg *config.Config) {
 // RESCALE AMPLITUDE
 //
 // Rescale volume from a linear scale to decibels.
-//
 func (r *Render) RescaleAmplitude() {
 	for i := 255; i >= 0; i-- {
 		r.amplitude1[i] = amplitudeRescale[r.amplitude1[i]]
@@ -268,11 +266,11 @@ func (r *Render) AssignPitchContour() {
 //
 // The phoneme list is converted into sound through the steps:
 //
-// 1. Copy each phoneme <length> number of times into the frames list,
-//    where each frame represents 10 milliseconds of sound.
+//  1. Copy each phoneme <length> number of times into the frames list,
+//     where each frame represents 10 milliseconds of sound.
 //
-// 2. Determine the transitions lengths between phonemes, and linearly
-//    interpolate the values across the frames.
+//  2. Determine the transitions lengths between phonemes, and linearly
+//     interpolate the values across the frames.
 //
 // 3. Offset the pitches by the fundamental frequency.
 //
@@ -340,9 +338,9 @@ func (r *Render) AddInflection(inflection, phase1, pos byte) {
 }
 
 /*
-   SAM's voice can be altered by changing the frequencies of the
-   mouth formant (F1) and the throat formant (F2). Only the voiced
-   phonemes (5-29 and 48-53) are altered.
+SAM's voice can be altered by changing the frequencies of the
+mouth formant (F1) and the throat formant (F2). Only the voiced
+phonemes (5-29 and 48-53) are altered.
 */
 func SetMouthThroat(mouth, throat byte) {
 	var initialFrequency byte
